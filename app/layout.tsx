@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Your Name | Portfolio",
+  title: "Joana | Portfolio",
   description: "My personal portfolio website made with Next.js",
 };
 
