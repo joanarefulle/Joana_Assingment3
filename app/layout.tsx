@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "My Site",
-  description: "A personal site built with Next.js",
+  title: "Your Name | Portfolio",
+  description: "My personal portfolio website made with Next.js",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
