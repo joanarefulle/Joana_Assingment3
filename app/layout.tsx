@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Joana | Personal Site",
+  title: "My Site",
   description: "A personal site built with Next.js",
 };
 
@@ -31,7 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <Link href="/">Home</Link>
       <Link href="/about">About</Link>
       <Link href="/projects">Projects</Link>
-      </nav>
+      </nav><nav>
+  <Link href="/">Home</Link>
+  <Link href="/about">About</Link>
+  <Link href="/projects">Projects</Link>
+</nav>
       {children}
       </body>
     </html>
