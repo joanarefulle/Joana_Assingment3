@@ -1,11 +1,9 @@
-export const metadata = {
-    title: "Projects | My Site",
-};
+export const metadata = { title: "Projects | Your Name" };
 
 const projects = [
-    { id: 1, name: "Porfollo" },
-    { id: 2, name: "Todo app" },
-    { id: 3, name: "Weather app" },
+    { id: 1, name: "Project one", description: "One sentence about it." },
+    { id: 2, name: "Project two", description: "One sentence about it." },
+    { id: 3, name: "Project three", description: "One sentence about it." 
 ];
 
 export default function ProjectsPage() {
