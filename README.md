@@ -45,3 +45,17 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 3. **Why must `error.tsx` start with `"use client"`?**  
    An error screen is a React Error Boundary and needs client-side behavior, including the interactive `retry` button.
+
+## Favorite Button Activity
+
+1. **Which file has `"use client"`, and why does it need it?**  
+   `app/projects/[slug]/favorite-button.tsx` has `"use client"` because it uses `useState` and handles button clicks in the browser.
+
+2. **Why does your project page not have `"use client"`?**  
+   The project page is a Server Component that fetches or finds project data and awaits route parameters, so it does not need browser state.
+
+3. **What did the error say when you removed `"use client"`?**  
+   It said that `useState` is only available in Client Components and asked me to mark the file or its parent with `"use client"`.
+
+4. **If you refresh the page, does the button go back to "Add to favorites"? Why?**  
+   Yes. A refresh remounts the component and recreates its state from `useState(false)`, and the favorite is not stored permanently.
