@@ -1,54 +1,37 @@
-import { Suspense } from "react";
-import FavoriteButton from "./favorite-button";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { projects } from "@/lib/projects";
 
-const projects = {
-  portfolio: {
-    name: "Portfolio",
-    description: "A personal website that showcases my skills, background, and completed projects.",
-  },
-  "todo-app": {
-    name: "Todo app",
-    description: "A task management application for creating, completing, and organizing daily activities.",
-  },
-  "weather-app": {
-    name: "Weather app",
-    description: "An application that displays current weather information for a selected location.",
-  },
-};
-
-async function ProjectContent({
+export default async function ProjectPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = projects[slug as keyof typeof projects];
+
+  // Demo delay from class; keeps loading.tsx visible for 2 seconds.
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+
+  if (slug === "broken") {
+    throw new Error("This project page encountered a demo error.");
+  }
+
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
-    return (
-      <main className="p-8">
-        <h1 className="text-2xl font-bold">Project not found</h1>
-      </main>
-    );
+    notFound();
   }
 
   return (
     <main className="p-8">
-      <h1 className="text-2xl font-bold">{project.name}</h1>
-      <p className="mt-4">{project.description}</p>
-      <FavoriteButton />
+      <h1 className="text-3xl font-bold">{project.name}</h1>
+      <p className="mt-4 max-w-xl">{project.description}</p>
+      <Link
+        href="/projects"
+        className="mt-6 inline-block text-blue-600 underline"
+      >
+        Back to projects
+      </Link>
     </main>
-  );
-}
-
-export default function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  return (
-    <Suspense fallback={<main className="p-8">Loading project...</main>}>
-      <ProjectContent params={params} />
-    </Suspense>
   );
 }

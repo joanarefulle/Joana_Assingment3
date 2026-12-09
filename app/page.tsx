@@ -2,7 +2,7 @@ export default function Home() {
   return (
     <main className="p-8">
       <h1 className="text=3xl font-bold">
-        Hi, I'm Joana
+        Hi, I am Joana 
         </h1>
         <p className="mt-2">
           Welcome to my first Next.js app.
