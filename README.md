@@ -59,3 +59,14 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 4. **If you refresh the page, does the button go back to "Add to favorites"? Why?**  
    Yes. A refresh remounts the component and recreates its state from `useState(false)`, and the favorite is not stored permanently.
+
+## Server and Client Components Activity
+
+1. **Which of your files are Client Components, and why?**  
+   `app/projects/project-search.tsx` and `app/projects/[slug]/favorite-button.tsx` are Client Components because they use `useState` and respond to typing or button clicks. `app/projects/error.tsx` is also a Client Component because it provides an interactive error boundary with `retry`.
+
+2. **Why is your `/projects` page not a Client Component?**  
+   `/projects` only reads project data and renders the page structure, so it does not need browser interactivity. It stays on the server and sends the data to the small search component.
+
+3. **How does the list get from the server page to the search box?**  
+   `app/projects/page.tsx` imports the project array and passes it as the `projects` prop to `ProjectSearch`, which is a Client Component.
